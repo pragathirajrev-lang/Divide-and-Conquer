@@ -139,9 +139,34 @@ function popCallStack() {
     }
 }
 
-// 5. Messages
+// 5. Messages & Execution Log
 function setStatusMessage(msg) {
-    document.getElementById('status-message').innerText = msg;
+    // Keep the tiny badge updated
+    const badge = document.getElementById('status-message');
+    if(badge && !msg.includes("Completed") && !msg.includes("Stopped")) {
+        badge.innerText = "Running...";
+    } else if (badge) {
+        badge.innerText = msg;
+    }
+    
+    // Append to detailed log
+    const logBox = document.getElementById('execution-log');
+    if (logBox) {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerText = msg;
+        logBox.appendChild(entry);
+        
+        // Auto-scroll to the bottom so newest messages are visible
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+}
+
+function clearLog() {
+    const logBox = document.getElementById('execution-log');
+    if (logBox) {
+        logBox.innerHTML = '<div class="log-entry">Waiting for execution to start...</div>';
+    }
 }
 
 // 6. Summary Modal

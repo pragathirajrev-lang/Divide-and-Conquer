@@ -120,10 +120,10 @@ async function executePartition(arr, low, high) {
             arr[i] = arr[j];
             arr[j] = temp;
             
-            setStatusMessage(`✅ Yes it is! Swapping ${arr[i]} and ${arr[j]} to the left side.`);
-            setBarsClass([i, j], 'swap');
+            setStatusMessage(`✅ Yes it is! Swapping ${arr[j]} and ${arr[i]} to the left side.`);
             updateBar(i, arr[i]);
             updateBar(j, arr[j]);
+            setBarsClass([i, j], 'swap');
             
             highlightLine(13); await sleep();
         }
@@ -139,10 +139,10 @@ async function executePartition(arr, low, high) {
     arr[i + 1] = arr[high];
     arr[high] = temp;
     
-    setStatusMessage(`🔄 Finally, moving the Pivot (${arr[high]}) into its correct center spot!`);
-    setBarsClass([i + 1, high], 'swap');
+    setStatusMessage(`🔄 Finally, moving the Pivot (${arr[i+1]}) into its correct center spot!`);
     updateBar(i + 1, arr[i + 1]);
     updateBar(high, arr[high]);
+    setBarsClass([i + 1, high], 'swap');
     await sleep();
     
     clearAllBarsClass();

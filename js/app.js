@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderArray(State.array);
         resetState();
         clearRecursionTree();
+        clearLog();
         setStatusMessage("Ready");
         highlightLine(-1);
     }

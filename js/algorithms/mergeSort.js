@@ -111,6 +111,7 @@ async function executeMerge(arr, left, mid, right) {
         updateStatsUI();
         
         setStatusMessage(`🤔 Comparing ${arr[i]} and ${arr[j]}... which is smaller?`);
+        setBarsClass([i, j], 'compare');
         highlightLine(12); await sleep(); // if (arr[i] <= arr[j]) ...
         
         if (arr[i] <= arr[j]) {
@@ -144,9 +145,9 @@ async function executeMerge(arr, left, mid, right) {
         arr[left + k] = temp[k];
         
         setStatusMessage(`🔄 Moved ${temp[k]} into its new sorted spot!`);
-        // Update UI Array
-        setBarsClass([left + k], 'swap');
+        // Update UI Array — call updateBar FIRST (it clears classes), then set 'swap' so red color sticks
         updateBar(left + k, arr[left + k]);
+        setBarsClass([left + k], 'swap');
         
         highlightLine(18); await sleep(); // arr[left + k] = temp[k];
         clearAllBarsClass();

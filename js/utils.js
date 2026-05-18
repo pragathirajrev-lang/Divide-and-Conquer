@@ -1,6 +1,6 @@
 const State = {
     array: [],
-    speed: 500, // ms
+    speed: 50, // matches the default value of the speed slider (1-100)
     isPaused: false,
     isStopped: false,
     isExecuting: false,
